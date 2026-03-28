@@ -1,0 +1,4 @@
+Type cellule = enregistrement:
+  d : t ;
+  suivant : pointeur ;
+Fin cellule;
