@@ -5,17 +5,17 @@
 CelluleP creerCelluleP(int x){
 
     // Création de la CelluleP
-    CelluleP p = (CelluleP) malloc(sizeof(CelluleP));
+    CelluleP p = (CelluleP) malloc(sizeof(celluleP));
 
     // Initialisation de la CelluleP
     p->d = x;
-    p->precedent = NULL;
+    p->suivant = NULL;
 
     return p;
 }
 
-void initP(Pile P){
-    P = NULL;
+void initP(Pile *P){
+    *P = NULL;
 }
 
 int videP(Pile P){
@@ -26,20 +26,21 @@ int videP(Pile P){
     }
 }
 
-void raz(Pile P){
-    if(!videP(P)){
-        CelluleP p = P;
+void raz(Pile *P){
+    if(!videP(*P)){
+        CelluleP p = *P;
         while(p != NULL){
-            p = p->precedent;
-            free(P);
-            P = p;
+            CelluleP temp = p;
+            p = p->suivant;
+            free(temp);
         }
+        *P = NULL;
     }
  }
 
-int taille_iter(CelluleP liste){
+int tailleP_iter(Pile P){
     int n = 0;
-    CelluleP p = liste;
+    CelluleP p = P;
     while(p != NULL){
         n++;
         p = p->suivant;
@@ -47,36 +48,36 @@ int taille_iter(CelluleP liste){
     return n;
 }
 
-int taille_rec(Liste L){
-    if(L == NULL){
+int tailleP_rec(Pile P){
+    if(P == NULL){
         return 0;
     }else{
-        return 1 + taille_rec(L->suivant);
+        return 1 + tailleP_rec(P->suivant);
     }
 }
 
-void parcourir_list(Liste L){
-    Cellue p = L;
+void parcourir_pile(Pile P){
+    CelluleP p = P;
     while(p != NULL){
         printf("%d \n", p->d);
         p = p->suivant;
     }
 }
 
-void empiler(Pile P, int x){
-    // cas list non vide
+void empiler(Pile *P, int x){
     CelluleP q = creerCelluleP(x);
-    p->precedent = P;
-    P = q;
+    q->suivant = *P;
+    *P = q;
 }
 
-int depiler(Pile P){
-    if(P == NULL){
+int depiler(Pile *P){
+    if(*P == NULL){
         printf("La pile est vide");
+        return -1;
     }else{
-        CelluleP q = P;
+        CelluleP q = *P;
         int x = q->d;
-        P = q->precedent;
+        *P = q->suivant;
         free(q);
         return x;
     }
@@ -85,6 +86,7 @@ int depiler(Pile P){
 int sommet(Pile P){
     if(P == NULL){
         printf("La pile est vide");
+        return -1;
     }else{
         return P->d;
     }

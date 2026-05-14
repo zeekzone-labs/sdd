@@ -16,7 +16,7 @@ CelluleF creerCelluleF(int x){
 
 void init(pFile F){
     if(F == NULL){
-        F = (pFile) malloc(sizeof(file));
+        F = (pFile)malloc(sizeof(file));
     }
     F->tete = NULL;
     F->queue = NULL;
@@ -26,7 +26,7 @@ int vide(pFile F){
     if(F == NULL){
         return 1;
     }else{
-        if(F->queue == NULL){
+        if(F->tete == NULL){
             return 1;
         }else{
             return 0;
@@ -47,34 +47,39 @@ void enfiler(pFile F, int x){
 }
 
 int defiler(pFile F){
-    if(F == NULL){
-        printf("Le File est vide");
+    if(vide(F)){
+        printf("La File est vide");
+        exit(-1);
     }else{
-        CelluleF p = F;
+        CelluleF p = F->tete;
         int x = p->d;
 
         if(F->tete == F->queue){
-            init(F);
+            F->tete = NULL;
+            F->queue = NULL;
         }else{
             F->tete = p->suivant; 
         }
 
         free(p);
+        return x;
     }
 }
 
 
-int tete(File F){
-    if(F == NULL){
-        printf("Le File est vide");
+int teteF(pFile F){
+    if(vide(F)){
+        printf("La File est vide");
+        exit(-1);
     }else{
         return F->tete->d;
     }
 }
 
-int queue(File F){
-    if(F == NULL){
-        printf("Le File est vide");
+int queueF(pFile F){
+    if(vide(F)){
+        printf("La File est vide");
+        exit(-1);
     }else{
         return F->queue->d;
     }

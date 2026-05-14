@@ -18,6 +18,12 @@ typedef struct fil{
 typedef file* pFile;
 
 // Prototypes
-
+CelluleF creerCelluleF(int x);
+void init(pFile F);
+int vide(pFile F);
+void enfiler(pFile F, int x);
+int defiler(pFile F);
+int teteF(pFile F);
+int queueF(pFile F);
 
 #endif

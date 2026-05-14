@@ -5,7 +5,7 @@
 CelluleDC creerCelluleDC(int x){
 
     // Création de la CelluleDC
-    CelluleDC p = (CelluleDC) malloc(sizeof(CelluleDC));
+    CelluleDC p = (CelluleDC) malloc(sizeof(celluleDC));
 
     // Initialisation de la CelluleDC
     p->d = x;
@@ -34,7 +34,7 @@ int tailleDC_rec(ListeDC L){
     }
 }
 
-void parcourir_list(ListeDC L){
+void parcourir_listDC(ListeDC L){
     CelluleDC p = L;
     while(p != NULL){
         printf("%d \n", p->d);
@@ -45,12 +45,12 @@ void parcourir_list(ListeDC L){
 void insererDebutDC(ListeDC *L, int x){
     // cas list non vide
     CelluleDC p = creerCelluleDC(x);
-    if(L == NULL){
-        l = p;
+    if(*L == NULL){
+        *L = p;
     }else{
-        p->suivant = L;
-        L->precedent = p;
-        L = p;
+        p->suivant = *L;
+        (*L)->precedent = p;
+        *L = p;
     }
 }
 
@@ -68,22 +68,22 @@ CelluleDC kiemeDC(CelluleDC L, int k){
     }
 }
 
-void insererFinDC(CelluleDC L, int x){
+void insererFinDC(ListeDC *L, int x){
     CelluleDC p, q;
     p = creerCelluleDC(x);
-    if(L == NULL){
-        L = p;
+    if(*L == NULL){
+        *L = p;
     }else{
         int n;
-        n = tailleDC_iter(L);
-        q = kiemeDC(L, n);
+        n = tailleDC_iter(*L);
+        q = kiemeDC(*L, n);
         q->suivant = p;
         p->precedent = q;
     } 
 }
 
-void ajouter_kieme_posDC(ListeDC L, int k, int x){
-    int n = tailleDC_iter(L);
+void ajouter_kieme_posDC(ListeDC *L, int k, int x){
+    int n = tailleDC_iter(*L);
     if(k < 1 || k > n+1){
         printf("K doit etre compris entre 1 et %d", n+1);
     }else if (k == 1){
@@ -94,7 +94,7 @@ void ajouter_kieme_posDC(ListeDC L, int k, int x){
         CelluleDC p, q;
 
         p = creerCelluleDC(x);
-        q = kiemeDC(L, k-1);
+        q = kiemeDC(*L, k-1);
 
         p->suivant = q->suivant;
         p->precedent = q;
@@ -104,42 +104,42 @@ void ajouter_kieme_posDC(ListeDC L, int k, int x){
 }
 
 
-void supp_debutDC(ListeDC L){
-    if(L == NULL){
+void supp_debutDC(ListeDC *L){
+    if(*L == NULL){
         printf("La liste est vide");
     }else{
-        CelluleDC p = L;
+        CelluleDC p = *L;
 
-        if(tailleDC_iter(L) == 1){
-            L = NULL;
+        if(tailleDC_iter(*L) == 1){
+            *L = NULL;
         }else{
-            L = L->suivant;
-            L->precedent = NULL;
+            *L = (*L)->suivant;
+            (*L)->precedent = NULL;
         }
 
         free(p);
     }
 }
 
-void supp_finDC(ListeDC L){
+void supp_finDC(ListeDC *L){
 
-    if(L == NULL){
+    if(*L == NULL){
         printf("La liste est vide");
-    }else if(tailleDC_iter(L) == 1){
+    }else if(tailleDC_iter(*L) == 1){
         supp_debutDC(L);
     }else{
         CelluleDC p, q;
-        int n = tailleDC_iter(l);
+        int n = tailleDC_iter(*L);
 
-        p = kiemeDC(l, n-1);
+        p = kiemeDC(*L, n-1);
         q = p->suivant;
         p->suivant = NULL;
         free(q);
     }
 }
 
-void supp_kieme_posDC(ListeDC L, int k){
-    int n = tailleDC_iter(L);
+void supp_kieme_posDC(ListeDC *L, int k){
+    int n = tailleDC_iter(*L);
     if(k<1 || k>n){
         printf("K doit etre compris entre 1 et %d", n);
     }else if (k==1){
@@ -148,7 +148,7 @@ void supp_kieme_posDC(ListeDC L, int k){
         supp_finDC(L);
     }else{
         CelluleDC p, q;
-        p = kiemeDC(l, k-1);
+        p = kiemeDC(*L, k-1);
         
         q = p->suivant;
         q->suivant->precedent = p;
@@ -156,4 +156,3 @@ void supp_kieme_posDC(ListeDC L, int k){
         free(q);
     }
 }
-
